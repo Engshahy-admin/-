@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block content %}
+<h1>لوحة تحكم الإدارة</h1><p class="muted">إدارة بنك الأسئلة والطلاب والاختبارات والنتائج.</p>
+<div class="stats"><div><b>{{ stats.questions }}</b><span>الأسئلة</span></div><div><b>{{ stats.students }}</b><span>الطلاب</span></div><div><b>{{ stats.exams }}</b><span>الاختبارات</span></div><div><b>{{ stats.attempts }}</b><span>محاولات مكتملة</span></div></div>
+<div class="actions"><a class="primary" href="{{ url_for('questions') }}">بنك الأسئلة</a><a class="secondary" href="{{ url_for('students') }}">الطلاب</a><a class="secondary" href="{{ url_for('new_exam') }}">إنشاء اختبار</a><a class="secondary" href="{{ url_for('results') }}">النتائج</a></div>
+<div class="panel"><h2>الاختبارات</h2><table><tr><th>الاختبار</th><th>المادة</th><th>الصف</th><th>الأسئلة</th><th>المدة</th></tr>{% for e in exams %}<tr><td>{{ e.title }}</td><td>{{ e.subject }}</td><td>{{ e.grade }}</td><td>{{ e.question_count }}</td><td>{{ e.duration_minutes }} دقيقة</td></tr>{% endfor %}</table></div>
+{% endblock %}

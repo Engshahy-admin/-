@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block content %}
+<h1>مرحبًا، {{ current_user }}</h1><p class="muted">اختر الاختبار المتاح لك.</p>
+<div class="exam-grid">{% for e in exams %}{% set a=attempts.get(e.id) %}<div class="exam-card"><h2>{{ e.title }}</h2><p>{{ e.subject }} · {{ e.grade }}</p><div class="exam-meta"><span>{{ e.question_count }} سؤال</span><span>{{ e.duration_minutes }} دقيقة</span></div>{% if a and a.submitted_at %}<div class="done">تم الحل — {{ a.score }}/{{ a.total }}</div><a class="secondary full" href="{{ url_for('student_result',attempt_id=a.id) }}">عرض النتيجة</a>{% elif a %}<a class="primary full" href="{{ url_for('take_exam',attempt_id=a.id) }}">متابعة الاختبار</a>{% else %}<a class="primary full" href="{{ url_for('start_exam',exam_id=e.id) }}">ابدأ الاختبار</a>{% endif %}</div>{% endfor %}</div>
+{% endblock %}

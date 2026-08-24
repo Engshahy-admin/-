@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block content %}
+<div class="page-head"><div><h1>حسابات الطلاب</h1></div><a class="secondary" href="{{ url_for('admin_dashboard') }}">العودة</a></div>
+<div class="panel"><h2>إنشاء حساب طالب</h2><form method="post" class="grid-form"><div><label>اسم الطالب</label><input name="full_name" required></div><div><label>اسم المستخدم</label><input name="username" required></div><div><label>كلمة المرور</label><input name="password" required></div><div><button class="primary">إنشاء الحساب</button></div></form></div>
+<div class="panel"><h2>الطلاب</h2><table><tr><th>الاسم</th><th>اسم المستخدم</th></tr>{% for s in students %}<tr><td>{{ s.full_name }}</td><td>{{ s.username }}</td></tr>{% endfor %}</table></div>
+{% endblock %}

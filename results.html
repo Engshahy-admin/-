@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block content %}
+<div class="page-head"><div><h1>النتائج</h1></div><a class="secondary" href="{{ url_for('admin_dashboard') }}">العودة</a></div>
+<div class="panel"><div class="table-wrap"><table><tr><th>الطالب</th><th>الاختبار</th><th>النتيجة</th><th>النسبة</th><th>وقت التسليم</th></tr>{% for a in results %}<tr><td>{{ a.student.full_name }}</td><td>{{ a.exam.title }}</td><td>{{ a.score }} / {{ a.total }}</td><td>{{ ((a.score / a.total) * 100)|round|int if a.total else 0 }}%</td><td>{{ a.submitted_at.strftime('%Y-%m-%d %H:%M') }}</td></tr>{% endfor %}</table></div></div>
+{% endblock %}

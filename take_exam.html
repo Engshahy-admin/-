@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% block content %}
+<div class="exam-header"><div><h1>{{ exam.title }}</h1><p>{{ exam.subject }} · {{ exam.grade }}</p></div><div class="timer" id="timer">00:00</div></div>
+<form method="post" id="examForm"><div class="exam-layout"><aside class="question-nav"><h3>الأسئلة</h3><div id="navButtons">{% for q in questions %}<button type="button" data-index="{{ loop.index0 }}" class="nav-q {% if loop.first %}active{% endif %}">{{ loop.index }}</button>{% endfor %}</div><div class="legend"><span>● غير مجاب</span><span>● تم اختيار إجابة</span></div><button class="primary full" type="submit" onclick="return confirm('هل أنت متأكد من تسليم الاختبار؟')">تسليم الاختبار</button></aside><section class="question-area">{% for q in questions %}<article class="question-card {% if not loop.first %}hidden{% endif %}" data-index="{{ loop.index0 }}"><div class="q-number">السؤال {{ loop.index }} من {{ questions|length }}</div><h2>{{ q.question_text }}</h2><div class="options">{% for label in orders[q.id|string] %}<label class="option"><input type="radio" name="q_{{ q.id }}" value="{{ label }}"><span><b>{{ label }}</b>{{ q['option_'+label.lower()] }}</span></label>{% endfor %}</div><div class="question-actions"><button type="button" class="secondary prev">السابق</button><button type="button" class="primary next">التالي</button></div></article>{% endfor %}</section></div></form>
+<script>
+const total={{ questions|length }}, attemptId={{ attempt.id }}, remainingStart={{ remaining }}; let remaining=remainingStart; const cards=[...document.querySelectorAll('.question-card')], nav=[...document.querySelectorAll('.nav-q')]; let current=0;
+function show(i){current=Math.max(0,Math.min(total-1,i));cards.forEach((c,n)=>c.classList.toggle('hidden',n!==current));nav.forEach((b,n)=>b.classList.toggle('active',n===current));}
+nav.forEach((b,i)=>b.onclick=()=>show(i)); document.querySelectorAll('.next').forEach(b=>b.onclick=()=>show(current+1)); document.querySelectorAll('.prev').forEach(b=>b.onclick=()=>show(current-1));
+function updateNav(){document.querySelectorAll('input[type=radio]').forEach(r=>r.onchange=()=>{const id=r.name.replace('q_',''); const q=cards.findIndex(c=>c.querySelector('[name="q_'+id+'"]')); if(q>=0) nav[q].classList.add('answered');});}
+updateNav();
+const timer=document.getElementById('timer'); const form=document.getElementById('examForm');
+function tick(){let m=Math.floor(remaining/60),s=remaining%60;timer.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'); if(remaining<=0){form.submit();} remaining--;}
+tick();setInterval(tick,1000);
+setInterval(()=>{const answers={};document.querySelectorAll('input[type=radio]:checked').forEach(r=>answers[r.name.replace('q_','')]=r.value);fetch('/student/exam/'+attemptId+'/autosave',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({answers})}).catch(()=>{});},10000);
+</script>
+{% endblock %}
