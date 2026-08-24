@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: miyar-exam
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: miyar-db
+          property: connectionString
+
+databases:
+  - name: miyar-db
+    databaseName: miyar_exam
+    user: miyar
